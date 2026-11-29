@@ -3,322 +3,491 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IT-Servicedesk Bot – Systemarchitektur &amp; Wirtschaftlichkeit</title>
+  <title>IT-Servicedesk Bot &amp; Enterprise AI Blueprint</title>
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="header-brand">
-        <span class="status-indicator" aria-hidden="true"></span>
-        <span class="brand-name">IT-Servicedesk Bot</span>
-        <span class="brand-divider">/</span>
-        <span class="brand-sub">100 % Azure PaaS &amp; Serverless • EU Data Zone</span>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="meta-line">
+          <span class="badge-pilot">Testphase: Eigene KI-Queue &amp; Human-in-the-Loop</span>
+          <span class="badge-eu">100 % Azure PaaS / Serverless • Data Zone EU • Microsoft Tenant-AVV</span>
+        </div>
+        <h1>IT-Servicedesk Bot &amp; Enterprise AI Blueprint</h1>
+        <p class="subtitle">
+          Operativer Ablauf im IT-Support (inkl. Prio-Matrix, Doku-Governance &amp; Hardware Lifecycle Agent) sowie hochpräziser Architektur-Bauplan für IT-Architekten und weitere Fachabteilungen.
+        </p>
       </div>
-      <nav class="header-nav" aria-label="Hauptnavigation">
-        <a href="#betriebsmodus">Stufenmodell</a>
-        <a href="#architektur">Systemarchitektur</a>
-        <a href="#finops">Kosten &amp; ROI</a>
-      </nav>
+      <div class="header-actions">
+        <a href="#roi-section" id="jumpCostBtn" class="btn btn-primary">Zu Kosten &amp; ROI ↓</a>
+      </div>
+    </div>
+
+    <!-- OBEN: ANSICHTS-UMSCHALTER ZWISCHEN DEN 2 ARCHITEKTUREN -->
+    <div class="container view-switcher-bar">
+      <div class="view-tabs" role="tablist" aria-label="Architektur-Ansicht wählen">
+        <button id="tabBtnServicedesk" class="view-tab active" role="tab" aria-selected="true" aria-controls="viewServicedesk" type="button">
+          <span class="tab-num">Ansicht 1</span>
+          <span class="tab-label">IT-Servicedesk Bot (Operativer Ablauf &amp; Stufe 1–3)</span>
+        </button>
+        <button id="tabBtnArchitect" class="view-tab" role="tab" aria-selected="false" aria-controls="viewArchitect" type="button">
+          <span class="tab-num">Ansicht 2</span>
+          <span class="tab-label">Architekten-Blueprint (Systemlandschaft, Grundbasis &amp; Skalierung)</span>
+        </button>
+      </div>
+      <div class="view-hint">
+        Klick auf Bausteine oder Pfeile zeigt das exakte <strong>Was, Wie, Wieso &amp; Kosten</strong>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Titelbereich -->
-    <section class="page-intro">
-      <h1>IT-Servicedesk Bot</h1>
-      <p class="intro-lead">
-        Automatisierte Ticket-Voranalyse, Wissensrecherche und Dokumentationspflege auf Basis von <strong>Freshservice ITSM</strong>, <strong>Microsoft 365</strong> und <strong>Microsoft Azure (100 % PaaS / Serverless in der EU Data Zone)</strong>.
-        Die eingesetzten Azure-GPT-Modelle sind bereits durch den bestehenden <strong>Microsoft Tenant-AVV</strong> abgeprüft, die Architektur benötigt <strong>keine lokale On-Prem-VM oder IaaS-Server</strong>, ist beliebig auf weitere Unternehmensbereiche erweiterbar und deutlich günstiger als externe APIs (wie z. B. Claude Code API).
-      </p>
+    <!-- =================================================================== -->
+    <!-- ANSICHT 1: IT-SERVICEDESK BOT (OPERATIVER ABLAUF & PILOT)           -->
+    <!-- =================================================================== -->
+    <div id="viewServicedesk" class="view-pane active" role="tabpanel">
+      <!-- KPI-Leiste -->
+      <section class="kpi-strip">
+        <article class="kpi-card">
+          <span class="kpi-label">Testphase &amp; Rollout</span>
+          <strong class="kpi-value">Isolierte KI-Queue</strong>
+          <span class="kpi-meta">Schrittweise Erweiterung • Interner Prüfmodus</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Hosting &amp; Datenschutz</span>
+          <strong class="kpi-value">100 % Data Zone EU</strong>
+          <span class="kpi-meta">Azure PaaS / Serverless • Tenant-AVV geprüft</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Sprach-Unterstützung</span>
+          <strong class="kpi-value">DE / EN + Weitere</strong>
+          <span class="kpi-meta">Tickets, Wissenssuche &amp; Multi-Language-Hotline</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Laufende Kosten (Stufe 1)</span>
+          <strong class="kpi-value">9 € – 18 € / Mon.</strong>
+          <span class="kpi-meta">Beliebig um weitere Spezial-Agenten erweiterbar</span>
+        </article>
+      </section>
 
-      <div class="summary-grid">
-        <div class="summary-card">
-          <span class="summary-label">Betriebsmodus (Pilot)</span>
-          <strong class="summary-value">Human-in-the-Loop</strong>
-          <span class="summary-detail">Stufe 1 • Schrittweise auf Stufe 2 &amp; 3 erweiterbar</span>
-        </div>
-        <div class="summary-card">
-          <span class="summary-label">Laufende Cloud-Kosten (Stufe 1)</span>
-          <strong class="summary-value">9 € – 18 €</strong>
-          <span class="summary-detail">pro Monat (100 % Azure PaaS • günstiger als Claude API)</span>
-        </div>
-        <div class="summary-card">
-          <span class="summary-label">Ausbaustufe 2 (Voice &amp; TTS)</span>
-          <strong class="summary-value">140 € – 290 €</strong>
-          <span class="summary-detail">pro Monat inkl. Echtzeit-Telefonie &amp; Speech</span>
-        </div>
-        <div class="summary-card">
-          <span class="summary-label">Hosting &amp; Compliance</span>
-          <strong class="summary-value">100 % Azure PaaS</strong>
-          <span class="summary-detail">EU Server • Durch Tenant-AVV</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Betriebsmodus & Klappbares 3-Stufen-Modell -->
-    <section id="betriebsmodus" class="governance-panel">
-      <div class="gov-header-row">
-        <div>
-          <span class="gov-tag">Pilot: Human-in-the-Loop</span>
-          <h2>Betriebsmodus, 3-Stufen-Ausbauplan &amp; Architektur-Vorteile</h2>
-          <p class="gov-intro">
-            Im <strong>Pilotbetrieb (Stufe 1)</strong> arbeitet der IT-Servicedesk Bot strikt unterstützend im Hintergrund: Es werden keine E-Mails an Endanwender gesendet, keine Tickets selbstständig geschlossen und keine ungeprüften Wiki-Artikel veröffentlicht.
-            Klicken Sie auf die einzelnen Ausbaustufen, um die Erweiterungsmöglichkeiten einzusehen:
-          </p>
-        </div>
-      </div>
-
-      <div class="stages-accordion">
-        <details class="stage-item" open>
-          <summary>
-            <span class="stage-badge stage-active">Stufe 1 • Aktueller Pilot</span>
-            <span class="stage-title">Human-in-the-Loop Assistenz (Nur interne Notizen &amp; KB-Entwürfe)</span>
-            <span class="stage-chevron" aria-hidden="true">▾</span>
-          </summary>
-          <div class="stage-body">
-            <p>
-              <strong>Funktionsweise:</strong> Der Bot klassifiziert eingehende Tickets, prüft Pflichtfelder (z. B. Computernummer über die Freshservice CMDB), recherchiert Lösungen im internen SharePoint-Wiki sowie anonymisiert bei unbekannten Fehlercodes und hinterlegt eine strukturierte <strong>Private Note (interne Notiz)</strong> inkl. Antwortentwurf im Ticket.
+      <!-- Klappbarer 3-Stufen-Betriebsmodus -->
+      <section class="card section-block">
+        <div class="section-header">
+          <div>
+            <h2>Betriebsmodus &amp; Ausbaustufen (Aufklappbar)</h2>
+            <p class="section-desc">
+              Kontrollierter Start über eine dedizierte Test-Queue in Phase 1 bis hin zur Vollautomation, Multi-Language-Hotline, Hardware-Lifecycle-Steuerung und Übertragung auf weitere Abteilungen.
             </p>
-            <ul>
-              <li><strong>100 % Kontrolle durch IT-Mitarbeiter:</strong> Endanwender erhalten niemals ungeprüfte KI-Texte. Neue Wissensartikel nach Ticket-Abschluss werden ausschließlich als <em>Draft (Entwurf)</em> gespeichert.</li>
-              <li><strong>AVV &amp; Compliance-Sicherheit:</strong> Die eingesetzten Azure-GPT-Modelle (<code>gpt-4.1-mini</code> &amp; <code>gpt-4.1</code> in <em>Sweden Central</em>) sind bereits durch den bestehenden <strong>Microsoft Tenant-AVV</strong> rechtlich abgedeckt – ohne US-Datentransfer und ohne Modell-Training.</li>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <details class="stage-accordion" open>
+            <summary>
+              <span class="stage-pill stage-1">Stufe 1 • Testphase &amp; Pilot</span>
+              <strong>Eigene KI-Test-Queue, Prio-Matrix als interne Notiz &amp; Endanwender-KB-Drafts (ca. 9 € – 18 € / Mon.)</strong>
+            </summary>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>Isolierte Test-Queue &amp; schrittweiser Rollout:</strong> In der Testphase bearbeitet die KI ausschließlich Tickets, die in einer eigenen KI-Queue landen. Nach erfolgreicher Prüfung wird der Wirkungskreis schrittweise auf weitere Support-Queues ausgeweitet.</li>
+                <li><strong>Prio-Bot nach bestehender Matrix (Phase 1 = Interne Notiz):</strong> Klassifiziert Tickets nur dann, wenn eine Priorität angefragt bzw. erforderlich ist, und wendet die bestehende Unternehmens-Prioritätsmatrix an – in Phase 1 zunächst als interne Notiz zur Überprüfung, danach vollautomatisiert.</li>
+                <li><strong>Agent 3 (Endanwender-KB &amp; wöchentlicher Aktualitäts-Check):</strong> Erkennt wiederkehrende häufige Probleme, erstellt daraus neue Endanwender-Knowledge-Base-Artikel als Entwurf (<em>Draft</em>) zur Prüfung/Genehmigung durch die IT und erweitert so das Wissen für alle anderen Agenten. Zusätzlich prüft er wöchentlich abgelaufene sowie nicht abgelaufene, aber inhaltlich veraltete Lösungen und benachrichtigt die Ersteller per E-Mail.</li>
+                <li><strong>Mehrsprachigkeit (DE / EN &amp; weitere Sprachen):</strong> Erkennt und verarbeitet Tickets sowie Wissensartikel automatisch auf Deutsch, Englisch und weiteren Unternehmenssprachen in der <strong>Data Zone EU</strong>.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="stage-accordion">
+            <summary>
+              <span class="stage-pill stage-2">Stufe 2 • Teilautomation, Lifecycle &amp; Multi-Language Hotline</span>
+              <strong>Vollautomatische Prio-Setzung, Hardware Lifecycle Agent &amp; Mehrsprachige Hotline (ca. 140 € – 290 € / Mon.)</strong>
+            </summary>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>Hardware Lifecycle Management Agent:</strong> Regelt den gesamten Leasing-Austausch anhand der Asset-Datenbank (oder IT-Trigger), plant den Austauschtermin direkt mit dem Mitarbeiter, stößt die automatische Vorkonfiguration/Installation &amp; Zuweisung (Intune/Autopilot) an – der Mitarbeiter muss das neue Gerät nur einschalten und wenige Klicks ausführen.</li>
+                <li><strong>Multi-Language Voice- &amp; TTS-Hotline:</strong> 24/7-Telefonannahme auf Deutsch, Englisch und weiteren Sprachen in der <strong>Data Zone EU</strong> mit Echtzeit-Wissensabgleich und automatischer Ticket-Anlage.</li>
+                <li><strong>Automatisierte Prio- &amp; Standard-Antworten:</strong> Nach erfolgreicher Testphase setzt der Prio-Bot die Matrix-Priorität vollautomatisch und beantwortet freigegebene Standardfragen direkt.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="stage-accordion">
+            <summary>
+              <span class="stage-pill stage-3">Stufe 3 • Vollautomation &amp; Beliebige Fachabteilungen</span>
+              <strong>End-to-End-Workflows &amp; Übertragung auf weitere Abteilungen (Unbegrenzt erweiterbar)</strong>
+            </summary>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>Vollautomatische Abwicklung:</strong> Standard-Tickets und Lifecycle-Prozesse laufen nach freigegebenen Regeln komplett selbstständig durch.</li>
+                <li><strong>Übertragbar auf weitere Fachabteilungen:</strong> Dieselbe Architektur dient als Blaupause für HR, Einkauf/ERP, Facility und Engineering/DEV – jeweils mit eigenen Spezial-Agenten, eigener Orchestrierung und einem strikt getrennten Wissens-Index.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Interaktive Architekturkarte Ansicht 1 -->
+      <section class="card section-block">
+        <div class="section-header">
+          <div>
+            <h2>1. Interaktive Systemarchitektur: IT-Servicedesk Bot</h2>
+            <p class="section-desc">
+              Ziehen Sie die Karte frei in alle Richtungen, nutzen Sie Zoom oder Vollbild und klicken Sie auf einen <strong>Baustein</strong> oder eine <strong>Verbindung</strong> für Details.
+            </p>
+          </div>
+        </div>
+
+        <div id="architectureFrame1" class="architecture-frame">
+          <div class="map-toolbar">
+            <div class="map-toolbar-left">
+              <span class="toolbar-title">IT-Servicedesk Architektur (Test-Queue, Spezial-Agenten, Lifecycle &amp; Multi-Language)</span>
+              <span class="toolbar-hint">Maus ziehen = Bewegen • Mausrad = Zoom • Klick = Spezifikation</span>
+            </div>
+            <div class="map-toolbar-controls">
+              <button type="button" class="tool-btn" id="zoomOutBtn1" title="Verkleinern">−</button>
+              <span class="zoom-readout" id="zoomLevelLabel1">88 %</span>
+              <button type="button" class="tool-btn" id="zoomInBtn1" title="Vergrößern">+</button>
+              <button type="button" class="tool-btn" id="zoomResetBtn1" title="Zentrieren">Zentrieren</button>
+              <button type="button" class="tool-btn tool-btn-primary" id="fullscreenBtn1" title="Vollbild">⛶ Vollbild</button>
+            </div>
+          </div>
+          <div id="mapViewport1" class="map-viewport">
+            <div id="mapCanvas1" class="map-canvas">
+              <div id="mermaidContainer1" class="mermaid-container"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="connections-panel">
+          <h3>Verbindungs-Matrix (Direktzugriff auf alle Datenflüsse)</h3>
+          <div id="edgeButtonsGrid1" class="edge-grid"></div>
+        </div>
+      </section>
+
+      <!-- FinOps-Rechner Ansicht 1 -->
+      <section class="card section-block" id="roi-section">
+        <div class="section-header">
+          <div>
+            <h2>2. Kosten, Ausbaustufen &amp; ROI-Rechner (IT-Servicedesk)</h2>
+            <p class="section-desc">
+              Klicken Sie auf eine beliebige Einzelposition für technische Details, Preise in der <strong>Data Zone EU</strong> und Vergleichswerte.
+            </p>
+          </div>
+        </div>
+
+        <div class="simulator-box">
+          <div class="simulator-controls">
+            <div class="control-group">
+              <label for="ticketSlider">Monatliches Ticketvolumen: <strong id="ticketCountLabel">1.000 Tickets</strong></label>
+              <input type="range" id="ticketSlider" min="250" max="5000" step="250" value="1000" />
+            </div>
+            <div class="control-group">
+              <label for="callSlider">Multi-Language Hotline-Anrufe (Stufe 2): <strong id="callCountLabel">750 Anrufe</strong></label>
+              <input type="range" id="callSlider" min="0" max="3000" step="250" value="750" />
+            </div>
+            <div class="control-group">
+              <label for="rateSlider">Interner IT-Stundensatz: <strong id="rateLabel">60 € / Std.</strong></label>
+              <input type="range" id="rateSlider" min="45" max="90" step="5" value="60" />
+            </div>
+          </div>
+
+          <div class="scenarios-grid">
+            <article class="scenario-card scenario-a">
+              <div class="scenario-head">
+                <span class="tag-stage">Szenario A • Stufe 1 (Testphase &amp; Pilot)</span>
+                <h3>Ticket-, Wissens-, Doku- &amp; Lifecycle-KI</h3>
+                <p class="scenario-price" id="costStage1Total">13,50 € <span>/ Monat</span></p>
+              </div>
+              <div class="cost-breakdown" id="breakdownStage1"></div>
+            </article>
+
+            <article class="scenario-card scenario-b">
+              <div class="scenario-head">
+                <span class="tag-stage tag-voice">Szenario B • Stufe 2 (Vollausbau)</span>
+                <h3>Inkl. Multi-Language Voice- &amp; TTS-Hotline</h3>
+                <p class="scenario-price" id="costStage2Total">215,00 € <span>/ Monat</span></p>
+              </div>
+              <div class="cost-breakdown" id="breakdownStage2"></div>
+            </article>
+          </div>
+
+          <div class="roi-summary-grid">
+            <div class="roi-metric">
+              <span class="roi-title">Zeitersparnis im IT-Team</span>
+              <strong class="roi-number" id="savedHoursValue">133,3 Std. / Mon.</strong>
+              <span class="roi-sub" id="savedHoursDetail"></span>
+            </div>
+            <div class="roi-metric">
+              <span class="roi-title">Monatliche Netto-Ersparnis</span>
+              <strong class="roi-number roi-positive" id="netSavingsValue">7.785 € / Mon.</strong>
+              <span class="roi-sub">Wertschöpfung abzüglich Azure-KI-Kosten</span>
+            </div>
+            <div class="roi-metric">
+              <span class="roi-title">Break-Even (Laufende Kosten)</span>
+              <strong class="roi-number" id="breakEvenTicketsValue">Ab dem 3. Ticket</strong>
+              <span class="roi-sub">Amortisation in der 1. Betriebsstunde</span>
+            </div>
+            <div class="roi-metric">
+              <span class="roi-title">Amortisation Einrichtung (~16 Std.)</span>
+              <strong class="roi-number" id="setupPaybackValue">Nach ca. 4 Tagen</strong>
+              <span class="roi-sub">Einmaliger Aufbau (~960 € intern)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ANSICHT 2: ARCHITEKTEN-BLUEPRINT (SYSTEMLANDSCHAFT & SKALIERUNG)    -->
+    <!-- =================================================================== -->
+    <div id="viewArchitect" class="view-pane" role="tabpanel" hidden>
+      <!-- Architekten KPI-Leiste -->
+      <section class="kpi-strip">
+        <article class="kpi-card">
+          <span class="kpi-label">Plattform-Fundament</span>
+          <strong class="kpi-value">Azure AI Foundry</strong>
+          <span class="kpi-meta">Ausschließlich Data Zone EU • Tenant-AVV</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Mandanten- &amp; Projekttrennung</span>
+          <strong class="kpi-value">100 % RBAC-isoliert</strong>
+          <span class="kpi-meta">Eigene Foundry-Projekte &amp; Vektor-Indizes</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Lizenz-Optimierung</span>
+          <strong class="kpi-value">Keine GitHub-Abos</strong>
+          <span class="kpi-meta">DEV-Anbindung + Copilot Basis (0 €) + Open WebUI</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Erweiterbarkeit</span>
+          <strong class="kpi-value">Beliebige Agenten</strong>
+          <span class="kpi-meta">IT, Lifecycle, DEV, HR, Einkauf, Produktion</span>
+        </article>
+      </section>
+
+      <!-- Interaktives Architekten-Schaubild -->
+      <section class="card section-block">
+        <div class="section-header">
+          <div>
+            <h2>1. Enterprise Systemlandschaft &amp; Topologie (Architekten-Blueprint)</h2>
+            <p class="section-desc">
+              Vollständige technische Übersicht aller genutzten Systeme, Vertrauenszonen und Schnittstellen (1–9) in der <strong>Data Zone EU</strong>. Bewegen Sie die Karte frei und klicken Sie auf jeden <strong>System-Block</strong> oder <strong>Pfeil</strong> für das exakte <em>Wie, Was, Wieso &amp; Kosten</em>.
+            </p>
+          </div>
+          <div class="arch-direction-toggle">
+            <button type="button" class="btn btn-secondary btn-sm" id="toggleArchLayoutBtn">
+              ⇄ Ausrichtung wechseln (Links→Rechts / Oben→Unten)
+            </button>
+          </div>
+        </div>
+
+        <div id="architectureFrame2" class="architecture-frame">
+          <div class="map-toolbar">
+            <div class="map-toolbar-left">
+              <span class="toolbar-title">Enterprise System-Topologie • Data Zone EU &amp; Multi-Agenten-Plattform</span>
+              <span class="toolbar-hint">Maus ziehen = Bewegen • Mausrad = Zoom • Klick = Architekten-Spezifikation</span>
+            </div>
+            <div class="map-toolbar-controls">
+              <button type="button" class="tool-btn" id="zoomOutBtn2" title="Verkleinern">−</button>
+              <span class="zoom-readout" id="zoomLevelLabel2">85 %</span>
+              <button type="button" class="tool-btn" id="zoomInBtn2" title="Vergrößern">+</button>
+              <button type="button" class="tool-btn" id="zoomResetBtn2" title="Zentrieren">Zentrieren</button>
+              <button type="button" class="tool-btn tool-btn-primary" id="fullscreenBtn2" title="Vollbild">⛶ Vollbild</button>
+            </div>
+          </div>
+          <div id="mapViewport2" class="map-viewport map-viewport-tall">
+            <div id="mapCanvas2" class="map-canvas">
+              <div id="mermaidContainer2" class="mermaid-container"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="connections-panel">
+          <h3>Architekten-Schnittstellen-Matrix (Warum &amp; wie jede Verbindung gebaut wird)</h3>
+          <div id="edgeButtonsGrid2" class="edge-grid"></div>
+        </div>
+      </section>
+
+      <!-- Technische Grundbasis + Stufenweise Erweiterungen -->
+      <section class="card section-block">
+        <div class="section-header">
+          <div>
+            <h2>2. Technische Grundbasis &amp; Stufenweiser Ausbau (Beliebige Agenten)</h2>
+            <p class="section-desc">
+              Was einmalig als verbindliche Plattform-Grundbasis aufgebaut werden muss und wie darauf beliebig viele weitere Agenten und Fachabteilungen angedockt werden.
+            </p>
+          </div>
+        </div>
+
+        <div class="architect-grid-2col">
+          <!-- Spalte 1: Grundbasis -->
+          <div class="arch-panel">
+            <div class="arch-panel-header">
+              <span class="step-tag">Pflicht-Fundament • Einmaliger Aufbau</span>
+              <h3>A. Technische Grundbasis (Plattform-Voraussetzungen)</h3>
+              <p>Ohne diese 6 Kernbausteine geht kein Agent produktiv – sie bilden den verbindlichen Enterprise-Rahmen:</p>
+            </div>
+            <ul class="arch-checklist">
+              <li>
+                <strong>1. Identität, Mandantentrennung &amp; RBAC (Microsoft Entra ID):</strong>
+                Anlage von <em>System-Assigned Managed Identities</em> (passwortlose Dienst-zu-Dienst-Auth) sowie projektspezifischen Sicherheitsgruppen (<code>SG-AI-Servicedesk</code>, <code>SG-AI-Engineering-DEV</code>, <code>SG-AI-HR</code>).
+              </li>
+              <li>
+                <strong>2. Azure AI Foundry Hub &amp; Data Zone EU Deployments:</strong>
+                Zwingende Konfiguration als <strong>Data Zone Standard (EU)</strong> unter dem bestehenden <strong>Microsoft Tenant-AVV</strong> (inkl. <em>Zero Data Retention</em>). Bereitstellung von <code>gpt-4.1-mini</code>, <code>gpt-4.1</code> und <code>text-embedding-3-small</code> mit mehrsprachiger Unterstützung (DE / EN / weitere Sprachen).
+              </li>
+              <li>
+                <strong>3. Netzwerkisolierung &amp; Tresor (Key Vault &amp; Private Endpoints):</strong>
+                Externe API-Keys (Freshservice, Intune/Graph, ERP) liegen im <em>Azure Key Vault</em>. Für vertrauliche Projekte (Engineering/DEV) wird der Zugriff per <em>Selected Networks / Private Endpoint</em> auf das Firmennetz begrenzt.
+              </li>
+              <li>
+                <strong>4. Serverless Orchestrierung &amp; Guardrail-Layer:</strong>
+                <em>Azure Functions (Python 3.11, Consumption Plan)</em> &amp; <em>Azure Logic Apps</em> mit isolierter Test-Queue-Steuerung, Kollisionsschutz, PII-Anonymisierung und <em>Azure Prompt Shields</em>.
+              </li>
+              <li>
+                <strong>5. Ganzheitlicher Wissensspeicher (Azure AI Search):</strong>
+                Getrennte Vektor-Indizes pro Fachbereich mit automatischer Synchronisation aus <em>Knowledge Base, neuen Lösungsartikeln, neu gelösten Tickets, SharePoint / IT-Wiki und weiteren Infos</em>.
+              </li>
+              <li>
+                <strong>6. FinOps-Leitplanken &amp; Hybrid-Zugang:</strong>
+                Harte Token-Limits (<code>15.000 TPM</code>), Monatsbudgets mit Auto-Stopp in <em>Cost Management</em> sowie Zugang über <em>Copilot Basis (0 €)</em> und internes <em>Open WebUI</em> (Entra ID SSO); teure Premium-Seats nur gezielt für PL/AL.
+              </li>
             </ul>
           </div>
-        </details>
 
-        <details class="stage-item">
-          <summary>
-            <span class="stage-badge">Stufe 2 • Erweiterung</span>
-            <span class="stage-title">Teilautomation für Standardfälle &amp; KI-Telefonhotline (Voice / TTS)</span>
-            <span class="stage-chevron" aria-hidden="true">▾</span>
-          </summary>
-          <div class="stage-body">
-            <p>
-              <strong>Funktionsweise:</strong> Nach bewährtem Pilotbetrieb können klar definierte Standardanfragen (z. B. Passwort-Reset-Anleitungen, VPN-Einrichtung, Standard-Software-Freigaben oder Rückfragen bei fehlender Computernummer) teilautomatisiert beantwortet werden. Optional ergänzt <strong>Azure AI Speech (STT &amp; Neural TTS)</strong> die telefonische IT-Hotline rund um die Uhr.
-            </p>
-            <ul>
-              <li><strong>Nahtlose Eskalation:</strong> Bei komplexen Störungen oder auf Wunsch des Anrufers übergibt der Bot sofort inklusive Gesprächsprotokoll an einen menschlichen Techniker.</li>
-              <li><strong>Sekundengenaue Abrechnung:</strong> Keine festen Callcenter-Agentenlizenzen – Kosten entstehen nur bei tatsächlichen Gesprächsminuten.</li>
+          <!-- Spalte 2: Erweiterungsstufen & Beliebige Agenten -->
+          <div class="arch-panel arch-panel-accent">
+            <div class="arch-panel-header">
+              <span class="step-tag step-tag-blue">Modularer Ausbau • Stufe 1 bis 3+</span>
+              <h3>B. Stufenmodell &amp; Beliebige Erweiterung weiterer Agenten</h3>
+              <p>Auf der einmaligen Grundbasis können beliebig viele weitere Spezial-Agenten und Fachbereiche ohne neue Server-Infrastruktur ergänzt werden:</p>
+            </div>
+            <ul class="arch-checklist">
+              <li>
+                <strong>Stufe 1 – IT-Servicedesk Testphase &amp; Pilot:</strong>
+                Start über eigene <em>KI-Test-Queue</em>: Prio-Bot (nutzt bestehende Prio-Matrix nur bei Prio-Anfrage – erst als interne Notiz, danach vollautomatisch), Wissens-Agent (DE/EN + weitere Sprachen) und Doku-Agent 3 (erstellt Endanwender-KB-Drafts aus häufigen Problemen für alle Agenten + wöchentlicher Check auf abgelaufene und veraltete Lösungen mit E-Mail an Ersteller).
+              </li>
+              <li>
+                <strong>Stufe 2 – Hardware Lifecycle Agent, Portal &amp; Multi-Language Hotline:</strong>
+                <em>Hardware Lifecycle Management Agent</em> (Leasing-Austausch nach Datenbank/IT, Terminplanung mit Mitarbeiter, Zero-Touch-Vorkonfiguration/Zuweisung über Intune/Autopilot), <em>Open WebUI</em> (Desktop-App/PWA mit Entra ID SSO) sowie <em>Multi-Language Voice/TTS-Hotline</em> (DE / EN / weitere Sprachen).
+              </li>
+              <li>
+                <strong>Stufe 3 – Vollautomation &amp; Beliebige Fachabteilungs-Agenten:</strong>
+                Jede neue Abteilung erhält ein <strong>eigenes, streng getrenntes Foundry-Projekt</strong>, eine eigene Orchestrierung und einen isolierten Vektor-Index:
+                <br/>• <strong>Engineering / DEV (Software-Entwicklung):</strong> Isoliertes Projekt in der <em>Data Zone EU</em> (Websuche deaktiviert zum IP-Schutz), gekoppelt an VS Code (<em>Continue / Cline</em>) – dadurch fallen teure <strong>GitHub-Copilot-Lizenzen</strong> komplett weg.
+                <br/>• <strong>HR, Einkauf/ERP, Produktion &amp; Qualitätswesen:</strong> Eigene Fach-Agenten für Richtlinien, Vertragsprüfungen, Lieferanten-Abgleich und Schichtberichte.
+              </li>
             </ul>
           </div>
-        </details>
+        </div>
+      </section>
 
-        <details class="stage-item">
-          <summary>
-            <span class="stage-badge">Stufe 3 • Skalierung</span>
-            <span class="stage-title">Vollautomation ausgewählter Workflows &amp; Rollout auf weitere Unternehmensbereiche</span>
-            <span class="stage-chevron" aria-hidden="true">▾</span>
-          </summary>
-          <div class="stage-body">
-            <p>
-              <strong>Funktionsweise:</strong> Für geprüfte Standardprozesse führt der Orchestrator freigegebene Aktionen (z. B. Gruppen-Zuweisungen, Lizenzvergabe oder Ticket-Abschluss nach Bestätigung) selbstständig aus. Gleichzeitig lässt sich dieselbe Plattform ohne neue Grundinfrastruktur auf <strong>weitere Unternehmensbereiche</strong> ausweiten:
+      <!-- Interaktiver Kostenrechner für jeden Baustein der Plattform -->
+      <section class="card section-block">
+        <div class="section-header">
+          <div>
+            <h2>3. Plattform-Kostenrechner nach Bausteinen &amp; Erweiterungsstufen</h2>
+            <p class="section-desc">
+              Berechnen Sie live die monatlichen Azure-Kosten für die Grundbasis, den IT-Servicedesk, Engineering/DEV-Entwickler (ohne GitHub-Lizenzen), zusätzliche Abteilungs-Agenten und das Mitarbeiter-Portal.
             </p>
-            <ul>
-              <li><strong>Übertragbar auf weitere Fachbereiche:</strong> Skalierbares Architektur-Template für weitere Fachabteilungen: Auf Basis derselben Cloud-Architektur können weitere Abteilungen eigenständig angebunden werden – jeweils isoliert mit eigenen Fach-Agenten, separater Orchestrierungs-Logik und eigenem Wissens-Index.  </li>
-              <li><strong>Warum 100 % Azure PaaS/Serverless besser ist als eine lokale VM oder Claude API:</strong> Keine lokale On-Prem-VM oder IaaS-Server nötig (kein 24/7-Hardware-/OS-Patching, keine VM-Fixkosten von 45–90 €/Monat), 1 Mio. Function-Aufrufe/Monat dauerhaft gratis und deutlich geringere Token-Preise als z. B. die Claude Code API.</li>
-            </ul>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- Sektion 1: Große interaktive Systemarchitektur -->
-    <section id="architektur" class="content-section">
-      <div class="section-heading">
-        <div>
-          <span class="section-kicker">01 • Systemlandschaft &amp; Hosting-Architektur (100 % Azure PaaS / Serverless)</span>
-          <h2>Interaktive Systemarchitektur</h2>
-          <p class="section-subtitle">
-            Ziehen Sie die Karte per Maus zur Navigation, zoomen Sie hinein oder wechseln Sie in die <strong>Vollbild-Ansicht</strong>.
-            <strong>Klicken Sie auf einen System-Baustein oder eine Schnittstelle</strong>, um Tools, Admin-Steuerung, Sperrgrenzen, VM-Vergleich und Kosten im Detail einzusehen.
-          </p>
-        </div>
-      </div>
-
-      <div id="architectureFrame" class="architecture-frame">
-        <div class="frame-toolbar">
-          <div class="legend-group">
-            <span class="legend-item"><i class="swatch swatch-fs"></i>Freshservice &amp; M365</span>
-            <span class="legend-item"><i class="swatch swatch-az"></i>Azure AI &amp; Serverless (PaaS)</span>
-            <span class="legend-item"><i class="swatch swatch-sec"></i>Wissen, Bing &amp; Security</span>
-            <span class="legend-item"><i class="swatch swatch-voice"></i>Ausbaustufe 2 (Voice)</span>
-          </div>
-          <div class="zoom-controls" role="group" aria-label="Kartensteuerung">
-            <button id="zoomOutBtn" type="button" class="tool-btn" title="Herauszoomen">−</button>
-            <span id="zoomLevelLabel" class="zoom-value">100 %</span>
-            <button id="zoomInBtn" type="button" class="tool-btn" title="Hineinzoomen">+</button>
-            <button id="zoomResetBtn" type="button" class="tool-btn tool-btn-wide" title="Ansicht zentrieren">Zentrieren</button>
-            <button id="fullscreenBtn" type="button" class="tool-btn tool-btn-wide tool-btn-primary" title="Architektur im Vollbild öffnen">⛶ Vollbild</button>
           </div>
         </div>
 
-        <div id="mapViewport" class="map-viewport" tabindex="0" aria-label="Verschiebbare Architekturkarte">
-          <div id="mapCanvas" class="map-canvas">
-            <div id="mermaidContainer" class="mermaid-container"></div>
-          </div>
-          <div class="viewport-caption">Maus ziehen zum Verschieben • Mausrad zum Zoomen • Vollbild oben rechts • Klick auf Baustein für Details</div>
-        </div>
-
-        <div class="interfaces-directory">
-          <h3>Schnittstellen- &amp; Datenfluss-Verzeichnis (Direktauswahl für technische Spezifikationen)</h3>
-          <div id="edgeButtonsGrid" class="interfaces-grid"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sektion 2: Wirtschaftlichkeit, Einzelkosten & ROI -->
-    <section id="finops" class="content-section">
-      <div class="section-heading">
-        <div>
-          <span class="section-kicker">02 • FinOps &amp; Wirtschaftlichkeitsrechnung</span>
-          <h2>Kosten-Simulator, Einzelpositionen &amp; Amortisation</h2>
-          <p class="section-subtitle">
-            Simulieren Sie Ticketvolumen, Hotline-Aufkommen und internen Stundensatz.
-            <strong>Klicken Sie auf jede einzelne Kostenposition</strong>, um Tarifgrundlage, Token-Verbrauch, Vergleich zu VMs/Claude API und Konfigurationsort im Detail zu prüfen.
-          </p>
-        </div>
-      </div>
-
-      <div class="finops-frame">
-        <div class="controls-row">
-          <div class="control-card">
-            <div class="control-top">
-              <span>Monatliches Ticketvolumen (Stufe 1)</span>
-              <strong id="ticketCountLabel">1.000 Tickets</strong>
+        <div class="simulator-box">
+          <div class="simulator-controls">
+            <div class="control-group">
+              <label for="archDeptAgentsSlider">Zusätzliche Fachbereichs-Agenten (HR, Einkauf, Lifecycle, etc.): <strong id="archDeptAgentsLabel">3 Agenten</strong></label>
+              <input type="range" id="archDeptAgentsSlider" min="0" max="15" step="1" value="3" />
             </div>
-            <input type="range" id="ticketSlider" min="250" max="5000" step="250" value="1000" />
-            <div class="control-ticks"><span>250</span><span>1.000</span><span>2.500</span><span>5.000</span></div>
+            <div class="control-group">
+              <label for="archDevsSlider">Engineering / DEV Entwickler (ohne GitHub-Lizenzen): <strong id="archDevsLabel">25 Entwickler</strong></label>
+              <input type="range" id="archDevsSlider" min="0" max="150" step="5" value="25" />
+            </div>
+            <div class="control-group">
+              <label for="archPortalUsersSlider">Aktive Portal-Nutzer (Open WebUI / Office-KI): <strong id="archPortalUsersLabel">250 Nutzer</strong></label>
+              <input type="range" id="archPortalUsersSlider" min="0" max="2000" step="50" value="250" />
+            </div>
           </div>
 
-          <div class="control-card">
-            <div class="control-top">
-              <span>Hotline-Anrufe (Ausbaustufe 2 Voice/TTS)</span>
-              <strong id="callCountLabel">750 Anrufe</strong>
-            </div>
-            <input type="range" id="callSlider" min="0" max="3000" step="250" value="750" />
-            <div class="control-ticks"><span>0 (Nur Text)</span><span>750</span><span>1.500</span><span>3.000</span></div>
-          </div>
+          <div class="scenarios-grid">
+            <article class="scenario-card scenario-a">
+              <div class="scenario-head">
+                <span class="tag-stage">Plattform-Kostenaufschlüsselung (Data Zone EU)</span>
+                <h3>Monatliche Kosten je Architektur-Baustein</h3>
+                <p class="scenario-price" id="archPlatformTotalCost">485,00 € <span>/ Monat (Gesamtplattform)</span></p>
+              </div>
+              <div class="cost-breakdown" id="archCostBreakdownList"></div>
+            </article>
 
-          <div class="control-card">
-            <div class="control-top">
-              <span>Interner IT-Stundensatz (Vollkosten)</span>
-              <strong id="rateLabel">60 € / Std.</strong>
-            </div>
-            <input type="range" id="rateSlider" min="45" max="90" step="5" value="60" />
-            <div class="control-ticks"><span>45 €</span><span>60 €</span><span>75 €</span><span>90 €</span></div>
+            <article class="scenario-card scenario-b">
+              <div class="scenario-head">
+                <span class="tag-stage tag-voice">FinOps-Vergleich vs. Seat-Lizenzen</span>
+                <h3>Ersparnis gegenüber Copilot &amp; GitHub Abos</h3>
+                <p class="scenario-price" id="archSavingsTotal">7.040,00 € <span>/ Monat gespart</span></p>
+              </div>
+              <div class="cost-breakdown" id="archComparisonList"></div>
+            </article>
           </div>
         </div>
-
-        <div class="scenarios-grid">
-          <!-- Szenario A -->
-          <article class="scenario-box">
-            <div class="scenario-top">
-              <span class="scenario-tag">Szenario A • Aktueller Pilot</span>
-              <h3>Stufe 1: Ticket-, Wissens- &amp; Doku-Automatisierung</h3>
-              <div class="scenario-total" id="costStage1Total">13,50 € <span>/ Monat (Zusatzkosten)</span></div>
-            </div>
-            <p class="scenario-instruction">Einzelposition anklicken für technische &amp; kaufmännische Details:</p>
-            <div class="position-list" id="breakdownStage1"></div>
-            <div class="scenario-footnote">
-              <strong>FinOps-Kostenschutz:</strong> 100 % Azure PaaS/Serverless ohne laufende VM-Kosten; hartes Monatsbudget in Azure (z. B. 20 €/Monat) schützt vor Mehrkosten.
-            </div>
-          </article>
-
-          <!-- Szenario B -->
-          <article class="scenario-box">
-            <div class="scenario-top">
-              <span class="scenario-tag scenario-tag-alt">Szenario B • Ausbaustufe 2</span>
-              <h3>Stufe 2: Inkl. KI-Telefonhotline (Speech STT &amp; Neural TTS)</h3>
-              <div class="scenario-total" id="costStage2Total">215,00 € <span>/ Monat (Gesamtkosten)</span></div>
-            </div>
-            <p class="scenario-instruction">Einzelposition anklicken für technische &amp; kaufmännische Details:</p>
-            <div class="position-list" id="breakdownStage2"></div>
-            <div class="scenario-footnote">
-              <strong>Verbrauchsmodell:</strong> Sekundengenaue Abrechnung nach Gesprächsdauer (Ø 4 Min./Anruf) ohne feste Callcenter-Agentenlizenzen.
-            </div>
-          </article>
-        </div>
-
-        <div class="roi-grid">
-          <div class="roi-card">
-            <span class="roi-kicker">Kapazitätsgewinn IT-Team</span>
-            <strong class="roi-figure" id="savedHoursValue">133,3 Std. / Mon.</strong>
-            <span class="roi-caption" id="savedHoursDetail">Ø 5 Min./Ticket + 4 Min./Anruf</span>
-          </div>
-          <div class="roi-card">
-            <span class="roi-kicker">Monatliche Netto-Ersparnis</span>
-            <strong class="roi-figure roi-accent" id="netSavingsValue">7.785 € / Mon.</strong>
-            <span class="roi-caption">Zeitwert abzüglich aller laufenden Cloud-Kosten</span>
-          </div>
-          <div class="roi-card">
-            <span class="roi-kicker">Break-Even (Laufende Kosten)</span>
-            <strong class="roi-figure" id="breakEvenTicketsValue">Ab dem 3. Ticket</strong>
-            <span class="roi-caption">Amortisation innerhalb der ersten Betriebsstunde</span>
-          </div>
-          <div class="roi-card">
-            <span class="roi-kicker">Amortisation Einrichtung (~16 Std.)</span>
-            <strong class="roi-figure" id="setupPaybackValue">Nach ca. 4 Tagen</strong>
-            <span class="roi-caption">Einmalige Implementierung (~960 € interner Aufwand)</span>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
-  <footer class="site-footer">
+  <footer class="footer">
     <div class="container">
-      <p>IT-Servicedesk Bot • 100 % Microsoft Azure PaaS / Serverless (EU Data Zone) • Freshservice &amp; Microsoft 365 Integration</p>
+      <p>
+        IT-Servicedesk Bot &amp; Enterprise AI Blueprint • 100 % Azure PaaS / Serverless (Data Zone EU) • Microsoft Tenant-AVV konform
+      </p>
     </div>
   </footer>
 
-  <!-- Reinweißes, breites Detail-Modal (960px) mit 7 strukturierten Blöcken -->
+  <!-- Echtes Detail-Modal für alle Bausteine, Verbindungen & Kostenpositionen -->
   <div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-    <div class="modal-window">
+    <div class="modal-dialog">
       <div class="modal-header">
         <div>
-          <span id="modalCategory" class="modal-eyebrow">Technische Spezifikation</span>
+          <span id="modalCategory" class="modal-badge">Spezifikation</span>
           <h2 id="modalTitle">Titel</h2>
         </div>
-        <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Dialog schließen">&times;</button>
+        <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Fenster schließen">&times;</button>
       </div>
+
       <div class="modal-body">
-        <div class="detail-group">
-          <h3>1. Fachliche Aufgabe &amp; Mehrwert</h3>
+        <div class="modal-section">
+          <h3>1. Was passiert hier &amp; warum ist es genau so gebaut?</h3>
           <p id="modalWhat"></p>
         </div>
 
-        <div class="detail-grid-2">
-          <div class="detail-group">
-            <h3>2. Eingesetzte Technologien &amp; Tools</h3>
-            <div id="modalTools" class="spec-box"></div>
-          </div>
-          <div class="detail-group">
-            <h3>3. Konfigurationsort &amp; Administration</h3>
-            <div id="modalWhere" class="spec-box"></div>
-          </div>
+        <div class="modal-section">
+          <h3>2. Eingesetzte Systeme, Dienste &amp; Schnittstellen</h3>
+          <div id="modalTools" class="tools-box"></div>
         </div>
 
-        <div class="detail-group">
-          <h3>4. Technische Umsetzung, Hintergrund &amp; Architektur-Vergleich</h3>
-          <ul id="modalHow" class="spec-list"></ul>
+        <div class="modal-section">
+          <h3>3. Konfigurationsort (System &amp; Menüpfad)</h3>
+          <div id="modalWhere" class="location-box"></div>
         </div>
 
-        <div class="detail-group block-guardrails">
-          <h3>5. Was strikt blockiert ist (Technische Sperrgrenzen &amp; Guardrails)</h3>
+        <div class="modal-section">
+          <h3>4. Technische Umsetzung, Parameter &amp; Setup-Checkliste</h3>
+          <ul id="modalHow" class="checklist"></ul>
+        </div>
+
+        <div class="modal-section blocked-callout">
+          <h3>5. Was strikt blockiert ist (Technische Guardrails &amp; Sperrgrenzen)</h3>
           <ul id="modalBlocked" class="blocked-list"></ul>
         </div>
 
-        <div class="detail-grid-2">
-          <div class="detail-group security-panel">
-            <h3>6. Datenschutz, Tenant-AVV &amp; Compliance (DSGVO)</h3>
-            <p id="modalSecurity"></p>
-          </div>
-          <div class="detail-group evolution-panel">
-            <h3>7. Kosten dieses Bausteins &amp; Ausbaupotenzial</h3>
-            <p id="modalEvolution"></p>
-          </div>
+        <div class="modal-section security-callout">
+          <h3>6. Datenschutz, Tenant-AVV &amp; RBAC-Sicherheit (Data Zone EU)</h3>
+          <p id="modalSecurity"></p>
+        </div>
+
+        <div class="modal-section">
+          <h3>7. Kosten-Kalkulation &amp; Erweiterbarkeit</h3>
+          <p id="modalEvolution"></p>
         </div>
       </div>
     </div>
